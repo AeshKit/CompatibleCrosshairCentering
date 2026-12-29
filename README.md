@@ -1,11 +1,65 @@
-# Compatible Crosshair Centering
+# Compatible Crosshair Centering [CCC]
+
+Fabric and Neoforge mod to center the crosshair whilst maintaining compatibility with other mods that alter the crosshair or HUD
+
+For compatibility info, see [Compat.md](https://github.com/AeshKit/CompatibleCrosshairCentering/blob/main/Compat.md)
+
+<table >
+    <tr>
+        <th>Vanilla</th>
+        <th>With CCC</th>
+    </tr>
+    <tr>
+        <td>
+            <img
+                src="https://raw.githubusercontent.com/AeshKit/CompatibleCrosshairCentering/main/media/vanilla.png"
+                style="pixelated"
+                width="186"
+                alt="Vanilla crosshair, shifted up and to the left"
+            />
+        </td>
+        <td>
+            <img
+                src="https://raw.githubusercontent.com/AeshKit/CompatibleCrosshairCentering/main/media/ccc.png"
+                style="pixelated"
+                width="186"
+                alt="Vanilla crosshair centered with CCC"
+            />
+        </td>
+    </tr>
+</table>
+
+Or, with [Dynamic Crosshair](https://modrinth.com/mod/dynamiccrosshair), for instance:
+
+<table>
+    <tr>
+        <th>Without CCC</th>
+        <th>With CCC</th>
+    </tr>
+    <tr>
+        <th>
+            <img
+                src="https://raw.githubusercontent.com/AeshKit/CompatibleCrosshairCentering/main/media/dc-vanilla.png"
+                style="pixelated"
+                width="186"
+                alt="Dynamic Crosshair shifted up and to the left from center"
+            />
+        </th>
+        <th>
+            <img
+                src="https://raw.githubusercontent.com/AeshKit/CompatibleCrosshairCentering/main/media/dc-ccc.png"
+                style="pixelated"
+                width="186"
+                alt="Dynamic Crosshair with CCC, centered"
+            />
+        </th>
+    </tr>
+</table>
 
 ## License
 
-
-
 ```
-Compatible Crosshair Centering
+Compatible Crosshair Centering: Center the crosshair compatibly
 Copyright (C) 2026  AeshKai
 
 This program is free software; you can redistribute it and/or

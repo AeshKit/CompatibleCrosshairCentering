@@ -1,5 +1,8 @@
 # Compatibility Index
 
+* These are mods tested with Compatible Crosshair Centering (CCC). CCC does **NOT** make mutually exclusive mods compatible.
+
+If there are any other incompatibilities, please report them in the issues tracker, or consider making a pull request
 
 |Mod|Latest Tested Version|Compatible [Y/N]|Notes
 | --- | :---: | :---: | :---: |
@@ -8,7 +11,7 @@
 |[Crosshair Indicator](https://modrinth.com/mod/crosshair-indicator)|[1.0.3+CDZIrCYb](https://modrinth.com/mod/crosshair-indicator/version/CDZIrCYb)|**Y**
 |[Better Crosshair Indicator](https://modrinth.com/mod/bettercrosshairindicator)|[1.2+FT5ZgY3d](https://modrinth.com/mod/bettercrosshairindicator/version/FT5ZgY3d)|**Y**
 |[Crosshair Addons Public](https://modrinth.com/mod/crosshair-addons-public)|[2.2.3+26.4](https://modrinth.com/mod/crosshair-addons-public/version/2.2.3+26.4)|**\*Y**|*This mod already has an option to center the crosshair*<br>This option has no effect with this mod installed<br>Only use with Compatible Crosshair Centering if you need compatibility !
-|[Custom Crosshair Mod FABRIC](https://modrinth.com/mod/custom-crosshair-mod/versions)|[v1.6.10-fabric-mc26.4](https://modrinth.com/mod/custom-crosshair-mod/version/v1.6.10-fabric-mc26.4)|**Y**
+|[Custom Crosshair Mod](https://modrinth.com/mod/custom-crosshair-mod/versions)|[v1.6.10-mc26.4](https://modrinth.com/mod/custom-crosshair-mod/version/v1.6.10-fabric-mc26.4)|**Y**|You can already center the crosshair by manually tweaking the offset in the config
 |[Precise GUI Scale](https://modrinth.com/mod/precise-gui-scale)|[1.0.5+8fuFkF1C](https://modrinth.com/mod/precise-gui-scale/version/8fuFkF1C)|**Y**|[Source](https://github.com/lerith2w/precise-gui-scale) last updated  June 2026<br>Custom compat framework for Fabric
 |[Cubes Without Borders](https://modrinth.com/mod/cubes-without-borders?g=26.4.1)|[5.0.1+26.3](https://modrinth.com/mod/cubes-without-borders/version/5.0.1+26.3)|**Y**|Tested on Linux.<br>Report if crosshair is uncentered on WindowsOS or MacOS
 |[Smooth GUI](https://modrinth.com/mod/smooth-gui)|[2.1.2+26.4](https://modrinth.com/mod/smooth-gui/version/2.1.2+fabric-26.4)|**Y**

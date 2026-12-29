@@ -16,11 +16,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "com.wjbaker.ccm.crosshair.styles.VanillaStyle")
 public class CcmVanillaStyleMixin {
     @Inject(method = "draw", at = @At("HEAD"), require = 0)
-    private void ccc$center(CallbackInfo ci, @Local(argsOnly = true) GuiGraphicsExtractor graphics) {
+    private void center(CallbackInfo ci, @Local(argsOnly = true) GuiGraphicsExtractor graphics) {
         Window window = Minecraft.getInstance().getWindow();
         float guiScale = Scale.getGuiScale(window);
         graphics.pose().pushMatrix();
-        graphics.pose().translate(offset(window.getWidth(), guiScale), offset(window.getHeight(), guiScale));
+        graphics.pose().translate(
+                compatible_Crosshair_Centering$offset(window.getWidth(), guiScale),
+                compatible_Crosshair_Centering$offset(window.getHeight(), guiScale)
+        );
     }
 
     @Inject(method = "draw", at = @At("RETURN"), require = 0)
@@ -29,7 +32,7 @@ public class CcmVanillaStyleMixin {
     }
 
     @Unique
-    private static float offset(int pixels, float s) {
-        return ((float)Math.floor((pixels - 15 * s) / 2F) - pixels / 2) / s + 7;
+    private static float compatible_Crosshair_Centering$offset(int pixels, float s) {
+        return ((float)Math.floor((pixels - 15 * s) / 2F) - pixels / 2) / s + 8;
     }
 }

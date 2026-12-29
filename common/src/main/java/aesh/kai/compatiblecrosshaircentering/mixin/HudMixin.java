@@ -19,6 +19,13 @@ public class HudMixin {
     @Unique
     private static final int INDICATOR_WIDTH = 16;
 
+    @Unique
+    private static final String BLITSPRITE_GENERAL =
+            "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V";
+    @Unique
+    private static final String BLITSPRITE_TEXTURE_INFO =
+            "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V";
+
     /*
     ORIGINAL:
     graphics.blitSprite(
@@ -32,11 +39,7 @@ public class HudMixin {
      */
     @WrapOperation(
             method = "extractCrosshair",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
-                    ordinal = 0
-            )
+            at = @At(value = "INVOKE", target = BLITSPRITE_GENERAL, ordinal = 0)
     )
     private void centerCrosshair(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier location,
                                  int x, int y, int width, int height,
@@ -65,16 +68,8 @@ public class HudMixin {
     @WrapOperation(
             method = "extractCrosshair",
             at = {
-                    @At(
-                            value = "INVOKE",
-                            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
-                            ordinal = 1
-                    ),
-                    @At(
-                            value = "INVOKE",
-                            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
-                            ordinal = 2
-                    )
+                    @At(value = "INVOKE", target = BLITSPRITE_GENERAL, ordinal = 1),
+                    @At(value = "INVOKE", target = BLITSPRITE_GENERAL, ordinal = 2)
             }
     )
     private void centerIndicator(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier location,
@@ -97,10 +92,7 @@ public class HudMixin {
      */
     @WrapOperation(
             method = "extractCrosshair",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V"
-            )
+            at = @At(value = "INVOKE", target = BLITSPRITE_TEXTURE_INFO)
     )
     private void centerProgress(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier location,
                                 int spriteWidth, int spriteHeight, int textureX, int textureY,
@@ -114,20 +106,10 @@ public class HudMixin {
         );
     }
 
-    /*
-    OREGANO:
-    int x = graphics.guiWidth() / 2 - 8;
-    // 8 changed to width / 2 for mod compat
-     */
-    @Unique
-    private static int vanillaIndicatorX(GuiGraphicsExtractor graphics) {
-        return graphics.guiWidth() / 2 - INDICATOR_WIDTH / 2;
-    }
-
     @Unique
     private static void drawCentered(GuiGraphicsExtractor graphics, int spriteWidth, int vanillaX, Runnable draw) {
         final Window window = Minecraft.getInstance().getWindow();
-        final float guiScale = (float)window.getGuiScale();
+        final int guiScale = window.getGuiScale();
 
         final float deltaX = centeredPosition(window.getWidth(), spriteWidth, guiScale) - vanillaX;
 
@@ -143,9 +125,19 @@ public class HudMixin {
         }
     }
 
+    /*
+    OREGANO:
+    int x = graphics.guiWidth() / 2 - 8;
+    // 8 changed to width / 2 for mod compat
+     */
     @Unique
-    private static float centeredPosition(int screenPixels, int size, float scale) {
-        final float startPixel = (float)Math.floor((screenPixels - size * scale) / 2);
-        return startPixel / scale;
+    private static int vanillaIndicatorX(GuiGraphicsExtractor graphics) {
+        return graphics.guiWidth() / 2 - INDICATOR_WIDTH / 2;
+    }
+
+    @Unique
+    private static float centeredPosition(int screenPixels, int size, int guiScale) {
+        final float startPixel = (float)Math.floor((screenPixels - size * (float)guiScale) / 2);
+        return startPixel / (float)guiScale;
     }
 }

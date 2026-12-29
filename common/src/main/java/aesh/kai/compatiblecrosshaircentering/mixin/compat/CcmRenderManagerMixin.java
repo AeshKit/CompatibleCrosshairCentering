@@ -1,4 +1,4 @@
-package aesh.kai.compatiblecrosshaircentering.mixin;
+package aesh.kai.compatiblecrosshaircentering.mixin.compat;
 
 import aesh.kai.compatiblecrosshaircentering.compat.Scale;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

@@ -6,9 +6,9 @@
   "mixins": [],
   "client": [
     "HudMixin",
-    "CcmRenderManagerMixin",
-    "CcmVanillaStyleMixin",
-    "SimpleCrosshairEditorMixin"
+    "compat.CcmRenderManagerMixin",
+    "compat.CcmVanillaStyleMixin",
+    "compat.SimpleCrosshairEditorMixin"
   ],
   "server": [],
   "injectors": {

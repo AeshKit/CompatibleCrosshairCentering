@@ -82,7 +82,6 @@ public class HudMixin {
                                  Operation<Void> original) {
         compatible_Crosshair_Centering$drawCentered(
                 graphics,
-                compatible_Crosshair_Centering$vanillaIndicatorX(graphics),
                 () -> original.call(graphics, guiPipeline, location, x, y, width, height)
         );
     }
@@ -104,13 +103,12 @@ public class HudMixin {
                                 Operation<Void> original) {
         compatible_Crosshair_Centering$drawCentered(
                 graphics,
-                compatible_Crosshair_Centering$vanillaIndicatorX(graphics),
                 () -> original.call(graphics, guiPipeline, location, spriteWidth, spriteHeight, textureX, textureY, x, y, width, height)
         );
     }
 
     @Unique
-    private static void compatible_Crosshair_Centering$drawCentered(GuiGraphicsExtractor graphics, int vanillaX, Runnable draw) {
+    private static void compatible_Crosshair_Centering$drawCentered(GuiGraphicsExtractor graphics, Runnable draw) {
         final Window window = Minecraft.getInstance().getWindow();
         final float guiScale = Scale.getGuiScale(window);
 

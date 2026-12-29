@@ -35,8 +35,11 @@ public class CcmRenderManagerMixin {
 
     @WrapOperation(
             method = "preTransformation",
-            at = @At(value = "INVOKE",
-            target = "Lorg/joml/Matrix3x2fStack;rotateLocal(F)Lorg/joml/Matrix3x2f;")
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lorg/joml/Matrix3x2fStack;rotateLocal(F)Lorg/joml/Matrix3x2f;"
+            ),
+            require = 0
     )
     private Matrix3x2f keepOffsetUnrotated(Matrix3x2fStack matrices, float angle, Operation<Matrix3x2f> original) {
         float dx = matrices.m20(), dy = matrices.m21();

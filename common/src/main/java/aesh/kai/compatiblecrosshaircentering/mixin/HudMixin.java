@@ -1,5 +1,6 @@
 package aesh.kai.compatiblecrosshaircentering.mixin;
 
+import aesh.kai.compatiblecrosshaircentering.compat.Centering;
 import aesh.kai.compatiblecrosshaircentering.compat.Scale;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -14,12 +15,10 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
+import static aesh.kai.compatiblecrosshaircentering.Constants.CROSSHAIR_SIZE;
+
 @Mixin(value = Hud.class)
 public class HudMixin {
-    @Unique
-    private static final int CROSSHAIR_SIZE = 15;
-    @Unique
-    private static final int INDICATOR_WIDTH = 16;
 
     @Unique
     private static final String BLITSPRITE_GENERAL =
@@ -45,9 +44,9 @@ public class HudMixin {
         Window window = Minecraft.getInstance().getWindow();
         float guiScale = Scale.getGuiScale(window);
         // Yes, the integer division is intentional. Ignore your IDE <33
-        float dx = compatible_Crosshair_Centering$centeredPosition(window.getWidth(), CROSSHAIR_SIZE, guiScale)
+        float dx = Centering.centeredPosition(window.getWidth(), CROSSHAIR_SIZE, guiScale)
                 - (graphics.guiWidth() - CROSSHAIR_SIZE) / 2;
-        float dy = compatible_Crosshair_Centering$centeredPosition(window.getHeight(), CROSSHAIR_SIZE, guiScale)
+        float dy = Centering.centeredPosition(window.getHeight(), CROSSHAIR_SIZE, guiScale)
                 - (graphics.guiHeight() - CROSSHAIR_SIZE) / 2;
 
         graphics.pose().pushMatrix();
@@ -80,7 +79,7 @@ public class HudMixin {
     private void centerIndicator(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier location,
                                  int x, int y, int width, int height,
                                  Operation<Void> original) {
-        compatible_Crosshair_Centering$drawCentered(
+        Centering.drawCentered(
                 graphics,
                 () -> original.call(graphics, guiPipeline, location, x, y, width, height)
         );
@@ -101,47 +100,9 @@ public class HudMixin {
                                 int spriteWidth, int spriteHeight, int textureX, int textureY,
                                 int x, int y, int width, int height,
                                 Operation<Void> original) {
-        compatible_Crosshair_Centering$drawCentered(
+        Centering.drawCentered(
                 graphics,
                 () -> original.call(graphics, guiPipeline, location, spriteWidth, spriteHeight, textureX, textureY, x, y, width, height)
         );
-    }
-
-    @Unique
-    private static void compatible_Crosshair_Centering$drawCentered(GuiGraphicsExtractor graphics, Runnable draw) {
-        final Window window = Minecraft.getInstance().getWindow();
-        final float guiScale = Scale.getGuiScale(window);
-
-        // Also intentional integer division here. Ignore your IDE again <333
-        float crosshairDx =
-                compatible_Crosshair_Centering$centeredPosition(window.getWidth(), CROSSHAIR_SIZE, guiScale)
-                - (graphics.guiWidth() - CROSSHAIR_SIZE) / 2;
-        float indicatorDx =
-                compatible_Crosshair_Centering$centeredPosition(window.getWidth(), INDICATOR_WIDTH, guiScale)
-                - compatible_Crosshair_Centering$vanillaIndicatorX(graphics);
-
-        graphics.pose().pushMatrix();
-        graphics.pose().translate(indicatorDx - crosshairDx, 0);
-        try {
-            draw.run();
-        } finally {
-            graphics.pose().popMatrix();
-        }
-    }
-
-    /*
-    OREGANO:
-    int x = graphics.guiWidth() / 2 - 8;
-    // 8 changed to width / 2 for maintainability
-     */
-    @Unique
-    private static int compatible_Crosshair_Centering$vanillaIndicatorX(GuiGraphicsExtractor graphics) {
-        return graphics.guiWidth() / 2 - INDICATOR_WIDTH / 2;
-    }
-
-    @Unique
-    private static float compatible_Crosshair_Centering$centeredPosition(int screenPixels, int size, float guiScale) {
-        final float startPixel = (float)Math.floor((screenPixels - size * guiScale) / 2F);
-        return startPixel / guiScale;
     }
 }

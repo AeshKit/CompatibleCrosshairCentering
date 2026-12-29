@@ -41,21 +41,7 @@ public class HudMixin {
      */
     @WrapMethod(method = "extractCrosshair")
     private void centerCrosshair(GuiGraphicsExtractor graphics, Operation<Void> original) {
-        Window window = Minecraft.getInstance().getWindow();
-        float guiScale = Scale.getGuiScale(window);
-        // Yes, the integer division is intentional. Ignore your IDE <33
-        float dx = Centering.centeredPosition(window.getWidth(), CROSSHAIR_SIZE, guiScale)
-                - (graphics.guiWidth() - CROSSHAIR_SIZE) / 2;
-        float dy = Centering.centeredPosition(window.getHeight(), CROSSHAIR_SIZE, guiScale)
-                - (graphics.guiHeight() - CROSSHAIR_SIZE) / 2;
-
-        graphics.pose().pushMatrix();
-        graphics.pose().translate(dx, dy);
-        try {
-            original.call(graphics);
-        } finally {
-            graphics.pose().popMatrix();
-        }
+        Centering.drawCrosshair(graphics, () -> original.call(graphics));
     }
 
     /*

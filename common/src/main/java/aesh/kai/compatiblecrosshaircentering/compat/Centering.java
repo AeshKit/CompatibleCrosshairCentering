@@ -11,12 +11,7 @@ public final class Centering {
     private Centering() {}
 
     public static float offset(int screenPixels, int guiSize, float scale) {
-        float start = (float)Math.floor((screenPixels - 15 * scale) / 2F) / scale;
-        return start - (guiSize - 15) / 2;
-    }
-
-    public static float position(int screenPixels, float guiScale) {
-        return (float) Math.floor((screenPixels - CROSSHAIR_SIZE * guiScale) / 2F) / guiScale;
+        return centeredPosition(screenPixels, CROSSHAIR_SIZE, scale) - (guiSize - CROSSHAIR_SIZE) / 2;
     }
 
     public static void drawCrosshair(GuiGraphicsExtractor graphics, Runnable draw) {

@@ -47,7 +47,7 @@ public class HudMixin {
                                  Operation<Void> original) {
         final int vanillaX = (graphics.guiWidth() - CROSSHAIR_SIZE) / 2;
 
-        drawCentered(
+        compatible_Crosshair_Centering$drawCentered(
                 graphics,
                 CROSSHAIR_SIZE,
                 vanillaX,
@@ -76,10 +76,10 @@ public class HudMixin {
     private void centerIndicator(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier location,
                                  int x, int y, int width, int height,
                                  Operation<Void> original) {
-        drawCentered(
+        compatible_Crosshair_Centering$drawCentered(
                 graphics,
                 INDICATOR_WIDTH,
-                vanillaIndicatorX(graphics),
+                compatible_Crosshair_Centering$vanillaIndicatorX(graphics),
                 () -> original.call(graphics, guiPipeline, location, x, y, width, height)
         );
     }
@@ -99,23 +99,23 @@ public class HudMixin {
                                 int spriteWidth, int spriteHeight, int textureX, int textureY,
                                 int x, int y, int width, int height,
                                 Operation<Void> original) {
-        drawCentered(
+        compatible_Crosshair_Centering$drawCentered(
                 graphics,
                 INDICATOR_WIDTH,
-                vanillaIndicatorX(graphics),
+                compatible_Crosshair_Centering$vanillaIndicatorX(graphics),
                 () -> original.call(graphics, guiPipeline, location, spriteWidth, spriteHeight, textureX, textureY, x, y, width, height)
         );
     }
 
     @Unique
-    private static void drawCentered(GuiGraphicsExtractor graphics, int spriteWidth, int vanillaX, Runnable draw) {
+    private static void compatible_Crosshair_Centering$drawCentered(GuiGraphicsExtractor graphics, int spriteWidth, int vanillaX, Runnable draw) {
         final Window window = Minecraft.getInstance().getWindow();
         final int guiScale = window.getGuiScale();
 
-        final float deltaX = centeredPosition(window.getWidth(), spriteWidth, guiScale) - vanillaX;
+        final float deltaX = compatible_Crosshair_Centering$centeredPosition(window.getWidth(), spriteWidth, guiScale) - vanillaX;
 
         final int vanillaCrosshairY = (graphics.guiHeight() - CROSSHAIR_SIZE) / 2;
-        final float deltaY = centeredPosition(window.getHeight(), CROSSHAIR_SIZE, guiScale) - vanillaCrosshairY;
+        final float deltaY = compatible_Crosshair_Centering$centeredPosition(window.getHeight(), CROSSHAIR_SIZE, guiScale) - vanillaCrosshairY;
 
         graphics.pose().pushMatrix();
         graphics.pose().translate(deltaX, deltaY);
@@ -132,12 +132,12 @@ public class HudMixin {
     // 8 changed to width / 2 for mod compat
      */
     @Unique
-    private static int vanillaIndicatorX(GuiGraphicsExtractor graphics) {
+    private static int compatible_Crosshair_Centering$vanillaIndicatorX(GuiGraphicsExtractor graphics) {
         return graphics.guiWidth() / 2 - INDICATOR_WIDTH / 2;
     }
 
     @Unique
-    private static float centeredPosition(int screenPixels, int size, int guiScale) {
+    private static float compatible_Crosshair_Centering$centeredPosition(int screenPixels, int size, int guiScale) {
         final float startPixel = (float)Math.floor((screenPixels - size * (float)guiScale) / 2);
         return startPixel / (float)guiScale;
     }

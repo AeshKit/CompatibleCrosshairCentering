@@ -110,7 +110,21 @@ public class HudMixin {
     @Unique
     private static void compatible_Crosshair_Centering$drawCentered(GuiGraphicsExtractor graphics, int spriteWidth, int vanillaX, Runnable draw) {
         final Window window = Minecraft.getInstance().getWindow();
-        final int guiScale = window.getGuiScale();
+        /*
+        // Compat for https://github.com/lerith2w/precise-gui-scale
+        // I assume it still works as it did 6 months ago. They haven't been updating their repo though
+        @Inject(method = "getGuiScale", at = @At("HEAD"), cancellable = true)
+        private void preciseGuiScale$getGuiScale(CallbackInfoReturnable<Integer> cir) {
+            cir.setReturnValue(ScaleController.integerScaleFor(Minecraft.getInstance()));
+        }
+        // in ScaleController:
+        public static int integerScaleFor(Minecraft client) {
+            return Math.max(1, (int) Math.round(scaleFor(client)));
+        }
+        // This mod doesn't center the crosshair though, so uhh, it's still approximal
+        // With testing though, it looks better with this mod, so I guess I'm the world's best developer or smth
+         */
+        final float guiScale = (float)window.getGuiScale();
 
         final float deltaX = compatible_Crosshair_Centering$centeredPosition(window.getWidth(), spriteWidth, guiScale) - vanillaX;
 
@@ -137,8 +151,8 @@ public class HudMixin {
     }
 
     @Unique
-    private static float compatible_Crosshair_Centering$centeredPosition(int screenPixels, int size, int guiScale) {
-        final float startPixel = (float)Math.floor((screenPixels - size * (float)guiScale) / 2F);
-        return startPixel / (float)guiScale;
+    private static float compatible_Crosshair_Centering$centeredPosition(int screenPixels, int size, float guiScale) {
+        final float startPixel = (float)Math.floor((screenPixels - size * guiScale) / 2F);
+        return startPixel / guiScale;
     }
 }

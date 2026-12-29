@@ -1,0 +1,14 @@
+# Compatibility Index
+
+
+|Mod|Latest Tested Version|Compatible [Y/N]|Notes
+| --- | :---: | :---: | :---: |
+|[OK Zoomer](https://modrinth.com/mod/ok-zoomer)|[20.0.0-beta.1](https://modrinth.com/mod/ok-zoomer/version/20.0.0-beta.1)|**Y**|
+|[Dynamic Crosshair](https://modrinth.com/mod/dynamiccrosshair)|[9.16+26.4](https://modrinth.com/mod/dynamiccrosshair/version/9.16+26.4-fabric)|**Y**|Don't enable mod's own "Center Crosshair" implementation. It is incompatible with many mods regardless.
+|[Crosshair Indicator](https://modrinth.com/mod/crosshair-indicator)|[1.0.3+CDZIrCYb](https://modrinth.com/mod/crosshair-indicator/version/CDZIrCYb)|**Y**
+|[Better Crosshair Indicator](https://modrinth.com/mod/bettercrosshairindicator)|[1.2+FT5ZgY3d](https://modrinth.com/mod/bettercrosshairindicator/version/FT5ZgY3d)|**Y**
+|[Crosshair Addons Public](https://modrinth.com/mod/crosshair-addons-public)|[2.2.3+26.4](https://modrinth.com/mod/crosshair-addons-public/version/2.2.3+26.4)|**\*Y**|*This mod already has an option to center the crosshair*<br>This option has no effect with this mod installed<br>Only use with Compatible Crosshair Centering if you need compatibility !
+|[Precise GUI Scale](https://modrinth.com/mod/precise-gui-scale)|[1.0.5+8fuFkF1C](https://modrinth.com/mod/precise-gui-scale/version/8fuFkF1C)|**Y**|[Source](https://github.com/lerith2w/precise-gui-scale) last updated  June 2026<br>Custom compat framework for Fabric
+|[Cubes Without Borders](https://modrinth.com/mod/cubes-without-borders?g=26.4.1)|[5.0.1+26.3](https://modrinth.com/mod/cubes-without-borders/version/5.0.1+26.3)|**Y**|Tested on Linux.<br>Report if crosshair is uncentered on WindowsOS or MacOS
+|[Smooth GUI](https://modrinth.com/mod/smooth-gui)|[2.1.2+26.4](https://modrinth.com/mod/smooth-gui/version/2.1.2+fabric-26.4)|**Y**
+|[Centered Crosshair](https://modrinth.com/mod/centered-crosshair)|\*|**N**|Obviously

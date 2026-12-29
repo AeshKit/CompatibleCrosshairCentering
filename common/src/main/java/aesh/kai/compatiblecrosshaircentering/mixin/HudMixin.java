@@ -44,6 +44,7 @@ public class HudMixin {
     private void centerCrosshair(GuiGraphicsExtractor graphics, Operation<Void> original) {
         Window window = Minecraft.getInstance().getWindow();
         float guiScale = Scale.getGuiScale(window);
+        // Yes, the integer division is intentional. Ignore your IDE <33
         float dx = compatible_Crosshair_Centering$centeredPosition(window.getWidth(), CROSSHAIR_SIZE, guiScale)
                 - (graphics.guiWidth() - CROSSHAIR_SIZE) / 2;
         float dy = compatible_Crosshair_Centering$centeredPosition(window.getHeight(), CROSSHAIR_SIZE, guiScale)
@@ -113,6 +114,7 @@ public class HudMixin {
         final Window window = Minecraft.getInstance().getWindow();
         final float guiScale = Scale.getGuiScale(window);
 
+        // Also intentional integer division here. Ignore your IDE again <333
         float crosshairDx =
                 compatible_Crosshair_Centering$centeredPosition(window.getWidth(), CROSSHAIR_SIZE, guiScale)
                 - (graphics.guiWidth() - CROSSHAIR_SIZE) / 2;

@@ -8,7 +8,8 @@
         "${mod_author}"
     ],
     "license": "${license}",
-    "environment": "*",
+    "environment": "client",
+    "icon": "assets/compatiblecrosshaircentering/icon.png",
     "entrypoints": {
         "main": [
             "aesh.kai.compatiblecrosshaircentering.CompatibleCrosshairCentering"
@@ -18,10 +19,18 @@
         "${mod_id}.mixins.json",
         "fabric.mixins.json"
     ],
+    "contact": {
+        "email": "Kai.K@tutanota.com",
+        "sources": "https://github.com/AeshKit/CompatibleCrosshairCentering",
+        "issues": "https://github.com/AeshKit/CompatibleCrosshairCentering/issues"
+    },
     "depends": {
         "fabricloader": ">=${fabric_loader_version}",
         "minecraft": "~${minecraft_version}",
         "java": ">=${java_version}"
+    },
+    "conflicts": {
+        "centered-crosshair": "*"
     }
 }
   

@@ -1,28 +1,30 @@
 modLoader = "javafml"
 loaderVersion = "${neoforge_loader_version_range}"
 license = "${license}"
-#issueTrackerURL="link"
+issueTrackerURL="https://github.com/AeshKit/CompatibleCrosshairCentering/issues"
 [[mods]]
 modId = "${mod_id}"
 version = "${version}"
 displayName = "${mod_name}"
 #updateJSONURL="link"
-#displayURL="link"
+displayURL="https://github.com/AeshKit/CompatibleCrosshairCentering"
+iconFile = "icon.png"
+logoFile = "icon.png"
 #bannerFile="${mod_id}_banner.png" #optional
 credits="${credits}"
 authors = "${mod_author}"
-description = '''${description}'''
+description = '''${description}\nWith Neoforge support'''
 [[mixins]]
 config = "${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
 modId = "neoforge"
-type="required"
+type = "required"
 versionRange = "[${neoforge_version},)"
 ordering = "NONE"
 side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "minecraft"
-type="required"
+type = "required"
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"

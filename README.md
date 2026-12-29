@@ -4,7 +4,7 @@ Fabric and Neoforge mod to center the crosshair whilst maintaining compatibility
 
 For compatibility info, see [Compat.md](https://github.com/AeshKit/CompatibleCrosshairCentering/blob/main/Compat.md)
 
-<table >
+<table>
     <tr>
         <th>Vanilla</th>
         <th>With CCC</th>
@@ -58,7 +58,7 @@ Or, with [Dynamic Crosshair](https://modrinth.com/mod/dynamiccrosshair), for ins
 
 ## Limitations
 
-Due to limitations in the GUI Pipeline, the crosshair will always be less than a pixel off on GUI scales 2 or 4 [ or otherwise even GUI scales ] since the crosshair has an even thickness. [Centered Crosshair](https://modrinth.com/mod/centered-crosshair) has this same limitation. The photos for the above demonstration were taken with a GUI scale of 3. Here's what a Gui scale of 4 looks like:
+Due to limitations in the GUI Pipeline, the crosshair will always be less than a pixel off on GUI scales 2 or 4 [ or otherwise even GUI scales ] since the crosshair has an even thickness. [Centered Crosshair](https://modrinth.com/mod/centered-crosshair) has this same limitation. The photos for the above demonstration were taken with a GUI scale of 3. Here's what a GUI scale of 4 looks like:
 
 <img src="https://raw.githubusercontent.com/AeshKit/CompatibleCrosshairCentering/main/media/ccc-scale-4.png" style="pixelated" width="186" alt="Slightly off-center crosshair with CCC on GUI Scale 4" class="center">
 

@@ -28,6 +28,7 @@ public class HudMixin {
 
     /*
     ORIGINAL:
+    // ordinal = 0
     graphics.blitSprite(
             GuiPipeline.CROSSHAIR, CROSSHAIR_SPRITE,
             (graphics.guiWidth() - 15) / 2,
@@ -56,11 +57,11 @@ public class HudMixin {
 
     /*
     ONIGIRI:
-    // ordinal = 1
+    // orbital = 1
     if (renderMaxAttackIndicator) {
         graphics.blitSprite(GuiPipeline.CROSSHAIR, CROSSHAIR_ATTACK_INDICATOR_FULL_SPRITE, x, y, 16, 16);
     }
-    // oridinal = 2
+    // oral = 2
     else if (attackStrengthScale < 1.0F) {
         graphics.blitSprite(GuiPipeline.CROSSHAIR, CROSSHAIR_ATTACK_INDICATOR_BACKGROUND_SPRITE, x, y, 16, 4);
     }

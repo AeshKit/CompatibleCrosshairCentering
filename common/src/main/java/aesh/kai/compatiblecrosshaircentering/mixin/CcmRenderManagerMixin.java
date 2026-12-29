@@ -38,8 +38,7 @@ public class CcmRenderManagerMixin {
             at = @At(value = "INVOKE",
             target = "Lorg/joml/Matrix3x2fStack;rotateLocal(F)Lorg/joml/Matrix3x2f;")
     )
-    private Matrix3x2f keepOffsetUnrotated(Matrix3x2fStack matrices, float angle,
-                                               Operation<Matrix3x2f> original) {
+    private Matrix3x2f keepOffsetUnrotated(Matrix3x2fStack matrices, float angle, Operation<Matrix3x2f> original) {
         float dx = matrices.m20(), dy = matrices.m21();
         matrices.translateLocal(-dx, -dy);
         original.call(matrices, angle);

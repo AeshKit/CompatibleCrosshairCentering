@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Pseudo;
 @Pseudo
 @Mixin(targets = "com.astrolddd.firstt.client.CrosshairRenderer")
 public class SimpleCrosshairEditorMixin {
-    @WrapMethod(method = "render")
+    @WrapMethod(method = "render", require = 0)
     private static void center(GuiGraphicsExtractor graphics, Operation<Void> original) {
         Centering.drawCrosshair(graphics, () -> original.call(graphics));
     }

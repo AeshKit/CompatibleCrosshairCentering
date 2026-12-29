@@ -129,7 +129,7 @@ public class HudMixin {
     /*
     OREGANO:
     int x = graphics.guiWidth() / 2 - 8;
-    // 8 changed to width / 2 for mod compat
+    // 8 changed to width / 2 for maintainability
      */
     @Unique
     private static int compatible_Crosshair_Centering$vanillaIndicatorX(GuiGraphicsExtractor graphics) {
@@ -138,7 +138,7 @@ public class HudMixin {
 
     @Unique
     private static float compatible_Crosshair_Centering$centeredPosition(int screenPixels, int size, int guiScale) {
-        final float startPixel = (float)Math.floor((screenPixels - size * (float)guiScale) / 2);
+        final float startPixel = (float)Math.floor((screenPixels - size * (float)guiScale) / 2F);
         return startPixel / (float)guiScale;
     }
 }

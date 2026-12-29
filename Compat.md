@@ -15,6 +15,7 @@ If there are any other incompatibilities, please report them in the issues track
 |[Precise GUI Scale](https://modrinth.com/mod/precise-gui-scale)|[1.0.5+8fuFkF1C](https://modrinth.com/mod/precise-gui-scale/version/8fuFkF1C)|**Y**|[Source](https://github.com/lerith2w/precise-gui-scale) last updated  June 2026<br>Custom compat framework for Fabric
 |[Shield Crosshair Indicator](https://modrinth.com/mod/shield-crosshair-indicator)|[1.1.1](https://modrinth.com/mod/shield-crosshair-indicator/version/1.1.1)|**Y**|Also works with [Centered Crosshair](https://modrinth.com/mod/centered-crosshair)
 |[Cubes Without Borders](https://modrinth.com/mod/cubes-without-borders?g=26.4.1)|[5.0.1+26.3](https://modrinth.com/mod/cubes-without-borders/version/5.0.1+26.3)|**Y**|Tested on Linux.<br>Report if crosshair is uncentered on WindowsOS or MacOS
+|[Simple Crosshair Editor](https://modrinth.com/mod/simple-crosshair-editor)|[4.4.4-mc26.4](https://modrinth.com/mod/simple-crosshair-editor/version/4.4.4-mc26.4-fabric)|**Y**|Crosshair only. Other elements must be moved in the config
 |[Smooth GUI](https://modrinth.com/mod/smooth-gui)|[2.1.2+26.4](https://modrinth.com/mod/smooth-gui/version/2.1.2+fabric-26.4)|**Y**
 |[PolyCrosshair](https://modrinth.com/mod/crosshair)|\*|**sure ?**|PolyCrosshair already centers the crosshair. Both implementations are 1/2 of a pixel off, just in opposite directions. No reason to install
 |[Centered Crosshair](https://modrinth.com/mod/centered-crosshair)|\*|**N**|Obviously

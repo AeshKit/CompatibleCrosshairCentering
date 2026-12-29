@@ -79,7 +79,7 @@ public class HudMixin {
     private void centerIndicator(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier location,
                                  int x, int y, int width, int height,
                                  Operation<Void> original) {
-        Centering.drawCentered(
+        Centering.drawIndicatorCentered(
                 graphics,
                 () -> original.call(graphics, guiPipeline, location, x, y, width, height)
         );
@@ -100,7 +100,7 @@ public class HudMixin {
                                 int spriteWidth, int spriteHeight, int textureX, int textureY,
                                 int x, int y, int width, int height,
                                 Operation<Void> original) {
-        Centering.drawCentered(
+        Centering.drawIndicatorCentered(
                 graphics,
                 () -> original.call(graphics, guiPipeline, location, spriteWidth, spriteHeight, textureX, textureY, x, y, width, height)
         );

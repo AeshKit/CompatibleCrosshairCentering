@@ -19,14 +19,27 @@ public final class Centering {
         return (float) Math.floor((screenPixels - CROSSHAIR_SIZE * guiScale) / 2F) / guiScale;
     }
 
-    public static void drawCentered(GuiGraphicsExtractor graphics, Runnable draw) {
+    public static void drawCrosshair(GuiGraphicsExtractor graphics, Runnable draw) {
         final Window window = Minecraft.getInstance().getWindow();
         final float guiScale = Scale.getGuiScale(window);
 
-        // Also intentional integer division here. Ignore your IDE again <333
-        float crosshairDx =
-                centeredPosition(window.getWidth(), CROSSHAIR_SIZE, guiScale)
-                        - (graphics.guiWidth() - CROSSHAIR_SIZE) / 2;
+        final float dx = offset(window.getWidth(), graphics.guiWidth(), guiScale);
+        final float dy = offset(window.getHeight(), graphics.guiHeight(), guiScale);
+
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(dx, dy);
+        try {
+            draw.run();
+        } finally {
+            graphics.pose().popMatrix();
+        }
+    }
+
+    public static void drawIndicatorCentered(GuiGraphicsExtractor graphics, Runnable draw) {
+        final Window window = Minecraft.getInstance().getWindow();
+        final float guiScale = Scale.getGuiScale(window);
+
+        float crosshairDx = offset(window.getWidth(), graphics.guiWidth(), guiScale);
         float indicatorDx =
                 centeredPosition(window.getWidth(), INDICATOR_WIDTH, guiScale)
                         - vanillaIndicatorX(graphics);

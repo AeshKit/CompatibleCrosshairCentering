@@ -1,5 +1,6 @@
 package aesh.kai.compatiblecrosshaircentering.mixin;
 
+import aesh.kai.compatiblecrosshaircentering.compat.Scale;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -42,10 +43,10 @@ public class HudMixin {
     @WrapMethod(method = "extractCrosshair")
     private void centerCrosshair(GuiGraphicsExtractor graphics, Operation<Void> original) {
         Window window = Minecraft.getInstance().getWindow();
-        float scale = (float) window.getGuiScale();
-        float dx = compatible_Crosshair_Centering$centeredPosition(window.getWidth(), CROSSHAIR_SIZE, scale)
+        float guiScale = Scale.getGuiScale(window);
+        float dx = compatible_Crosshair_Centering$centeredPosition(window.getWidth(), CROSSHAIR_SIZE, guiScale)
                 - (graphics.guiWidth() - CROSSHAIR_SIZE) / 2;
-        float dy = compatible_Crosshair_Centering$centeredPosition(window.getHeight(), CROSSHAIR_SIZE, scale)
+        float dy = compatible_Crosshair_Centering$centeredPosition(window.getHeight(), CROSSHAIR_SIZE, guiScale)
                 - (graphics.guiHeight() - CROSSHAIR_SIZE) / 2;
 
         graphics.pose().pushMatrix();
@@ -80,7 +81,6 @@ public class HudMixin {
                                  Operation<Void> original) {
         compatible_Crosshair_Centering$drawCentered(
                 graphics,
-                INDICATOR_WIDTH,
                 compatible_Crosshair_Centering$vanillaIndicatorX(graphics),
                 () -> original.call(graphics, guiPipeline, location, x, y, width, height)
         );
@@ -103,16 +103,15 @@ public class HudMixin {
                                 Operation<Void> original) {
         compatible_Crosshair_Centering$drawCentered(
                 graphics,
-                INDICATOR_WIDTH,
                 compatible_Crosshair_Centering$vanillaIndicatorX(graphics),
                 () -> original.call(graphics, guiPipeline, location, spriteWidth, spriteHeight, textureX, textureY, x, y, width, height)
         );
     }
 
     @Unique
-    private static void compatible_Crosshair_Centering$drawCentered(GuiGraphicsExtractor graphics, int spriteWidth, int vanillaX, Runnable draw) {
+    private static void compatible_Crosshair_Centering$drawCentered(GuiGraphicsExtractor graphics, int vanillaX, Runnable draw) {
         final Window window = Minecraft.getInstance().getWindow();
-        final float guiScale = (float)window.getGuiScale();
+        final float guiScale = Scale.getGuiScale(window);
 
         float crosshairDx =
                 compatible_Crosshair_Centering$centeredPosition(window.getWidth(), CROSSHAIR_SIZE, guiScale)

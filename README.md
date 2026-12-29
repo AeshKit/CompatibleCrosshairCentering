@@ -1,7 +1,5 @@
 # Compatible Crosshair Centering
 
-**TODO:** Make the readme
-
 ## License
 
 ```

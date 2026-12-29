@@ -58,9 +58,9 @@ Or, with [Dynamic Crosshair](https://modrinth.com/mod/dynamiccrosshair), for ins
 
 ## Limitations
 
-Due to limitations in the Gui Pipeline, the crosshair will always be less than a pixel off on Gui scales 2 or 4 [ or otherwise even Gui scales ] since the crosshair has an even thickness. [Centered Crosshair](https://modrinth.com/mod/centered-crosshair) has this same limitation. The photos for the above demonstration were taken with a Gui scale of 3. Here's what 4 looks like:
+Due to limitations in the Gui Pipeline, the crosshair will always be less than a pixel off on GUI scales 2 or 4 [ or otherwise even Gui scales ] since the crosshair has an even thickness. [Centered Crosshair](https://modrinth.com/mod/centered-crosshair) has this same limitation. The photos for the above demonstration were taken with a GUI scale of 3. Here's what a Gui scale of 4 looks like:
 
-<img src="https://raw.githubusercontent.com/AeshKit/CompatibleCrosshairCentering/main/media/ccc-scale-4.png" style="pixelated" width="186" alt="Slightly off-center crosshair with CCC on GUI Scale 4">
+<img src="https://raw.githubusercontent.com/AeshKit/CompatibleCrosshairCentering/main/media/ccc-scale-4.png" style="pixelated" width="186" alt="Slightly off-center crosshair with CCC on GUI Scale 4" class="center">
 
 So it's just *more* centered than vanilla. For this reason, it is recommended to use a GUI scale of **1 or 3** while using the mod.
 

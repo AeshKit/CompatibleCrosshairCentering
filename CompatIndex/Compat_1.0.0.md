@@ -1,4 +1,4 @@
-# Compatibility Index
+# Compatibility Index v1.0.0
 
 * These are mods tested with Compatible Crosshair Centering (CCC). CCC does **NOT** make mutually exclusive mods compatible with eachother
 

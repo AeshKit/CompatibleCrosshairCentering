@@ -37,22 +37,22 @@ Or, with [Dynamic Crosshair](https://modrinth.com/mod/dynamiccrosshair), for ins
         <th>With CCC</th>
     </tr>
     <tr>
-        <th>
+        <td>
             <img
                 src="https://raw.githubusercontent.com/AeshKit/CompatibleCrosshairCentering/main/media/dc-vanilla.png"
                 style="pixelated"
                 width="186"
                 alt="Dynamic Crosshair shifted up and to the left from center"
             />
-        </th>
-        <th>
+        </td>
+        <td>
             <img
                 src="https://raw.githubusercontent.com/AeshKit/CompatibleCrosshairCentering/main/media/dc-ccc.png"
                 style="pixelated"
                 width="186"
                 alt="Dynamic Crosshair with CCC, centered"
             />
-        </th>
+        </td>
     </tr>
 </table>
 

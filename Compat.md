@@ -2,7 +2,7 @@
 
 * These are mods tested with Compatible Crosshair Centering (CCC). CCC does **NOT** make mutually exclusive mods compatible with eachother
 
-If there are any other incompatibilities, please report them in the [issues tracker](https://github.com/AeshKit/CompatibleCrosshairCentering/issues), or consider making a pull request
+Status of "**?**" means that compatibility is yet to be tested.
 
 | Mod                                                                               |                                     Latest Tested Version                                     | Compatible [Y/N] |                                                                                           Notes                                                                                           |
 |-----------------------------------------------------------------------------------------------|:---------------------------------------------------------------------------------------------:|:----------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|

@@ -2,7 +2,7 @@
 
 Minecraft mod to center the crosshair whilst maintaining compatibility with other mods that alter the crosshair or HUD
 
-For compatibility info, see [Compat.md](https://github.com/AeshKit/CompatibleCrosshairCentering/blob/main/Compat.md)
+For compatibility info, see [Compat.md](https://github.com/AeshKit/CompatibleCrosshairCentering/blob/main/CompatIndex/Compat_CURRENT_RELEASE.md)
 
 <table>
     <tr>

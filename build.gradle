@@ -6,3 +6,8 @@ plugins {
     // see https://maven.minecraftforge.net/net/minecraftforge/gradle/net.minecraftforge.gradle.gradle.plugin/maven-metadata.xml for new versions
     id 'net.minecraftforge.gradle' version '7.0.42' apply false
 }
+
+// shut upp :<
+tasks.withType(Javadoc).configureEach {
+    options.addStringOption('Xdoclint:none', '-quiet')
+}

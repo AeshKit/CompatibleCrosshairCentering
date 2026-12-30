@@ -1,12 +1,8 @@
 package aesh.kai.compatiblecrosshaircentering.mixin;
 
 import aesh.kai.compatiblecrosshaircentering.compat.Centering;
-import aesh.kai.compatiblecrosshaircentering.compat.Scale;
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.platform.Window;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
@@ -14,8 +10,6 @@ import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-
-import static aesh.kai.compatiblecrosshaircentering.Constants.CROSSHAIR_SIZE;
 
 @Mixin(value = Hud.class)
 public class HudMixin {
@@ -39,9 +33,17 @@ public class HudMixin {
     );
     // Considering `int size = 15;` is written the line before, my mind boggles as to why they didn't use it here
      */
-    @WrapMethod(method = "extractCrosshair")
-    private void centerCrosshair(GuiGraphicsExtractor graphics, Operation<Void> original) {
-        Centering.drawCrosshair(graphics, () -> original.call(graphics));
+    @WrapOperation(
+            method = "extractCrosshair",
+            at = @At(value = "INVOKE", target = BLITSPRITE_GENERAL, ordinal = 0)
+    )
+    private void centerCrosshair(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier location,
+                                 int x, int y, int width, int height,
+                                 Operation<Void> original) {
+        Centering.drawCrosshair(
+                graphics,
+                () -> original.call(graphics, guiPipeline, location, x, y, width, height)
+        );
     }
 
     /*

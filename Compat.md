@@ -20,6 +20,6 @@ If there are any other incompatibilities, please report them in the [issues trac
 | [Simple Crosshair Editor](https://modrinth.com/mod/simple-crosshair-editor) | [4.4.4-mc26.4](https://modrinth.com/mod/simple-crosshair-editor/version/4.4.4-mc26.4-fabric) | **Y** | Crosshair only. Other elements must be moved and resized in the config |
 | [Smooth GUI](https://modrinth.com/mod/smooth-gui) | [2.1.2+26.4](https://modrinth.com/mod/smooth-gui/version/2.1.2+fabric-26.4) | **Y** | |
 | [Crosshair Addons Public](https://modrinth.com/mod/crosshair-addons-public) | [2.2.3+26.4](https://modrinth.com/mod/crosshair-addons-public/version/2.2.3+26.4) | **\*Y** | *This mod already has an option to center the crosshair*<br/>The option has no effect with CCC installed|
-| [PolyCrosshair](https://modrinth.com/mod/crosshair) | \* | **\*Y** |*This mod already has an option to center the crosshair*<br/>Both implementations are 1/2 of a pixel off, just in opposite directions. No reason to install |
+| [PolyCrosshair](https://modrinth.com/mod/crosshair) | \* | **\*Y** |*This mod already has an option to center the crosshair* |
 | [Redy Crosshair](https://modrinth.com/mod/redy-crosshair) | \* | **\*Y** | *This mod already has an option to center the crosshair*<br/>Enabling this option with CCC will make the crosshair off-center |
 | [Centered Crosshair](https://modrinth.com/mod/centered-crosshair) | \* | **N** | Obviously |

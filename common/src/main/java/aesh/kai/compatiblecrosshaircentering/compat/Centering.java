@@ -34,13 +34,12 @@ public final class Centering {
         final Window window = Minecraft.getInstance().getWindow();
         final float guiScale = Scale.getGuiScale(window);
 
-        float crosshairDx = offset(window.getWidth(), graphics.guiWidth(), guiScale);
-        float indicatorDx =
-                centeredPosition(window.getWidth(), INDICATOR_WIDTH, guiScale)
-                        - vanillaIndicatorX(graphics);
+        final float dx = centeredPosition(window.getWidth(), INDICATOR_WIDTH, guiScale)
+                - vanillaIndicatorX(graphics);
+        final float dy = offset(window.getHeight(), graphics.guiHeight(), guiScale);
 
         graphics.pose().pushMatrix();
-        graphics.pose().translate(indicatorDx - crosshairDx, 0);
+        graphics.pose().translate(dx, dy);
         try {
             draw.run();
         } finally {

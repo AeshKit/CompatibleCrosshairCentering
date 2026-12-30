@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+// CCM [ https://modrinth.com/mod/custom-crosshair-mod ]
 @Pseudo
 @Mixin(targets = "com.wjbaker.ccm.crosshair.styles.VanillaStyle")
 public class CcmVanillaStyleMixin {
@@ -33,6 +34,6 @@ public class CcmVanillaStyleMixin {
 
     @Unique
     private static float compatible_Crosshair_Centering$offset(int pixels, float s) {
-        return ((float)Math.floor((pixels - 15 * s) / 2F) - pixels / 2) / s + 8;
+        return ((float)Math.floor((pixels - 15 * s) / 2F) - pixels / 2) / s + 15 / 2;
     }
 }

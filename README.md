@@ -64,6 +64,12 @@ Due to limitations in the GUI Pipeline, the crosshair will always be less than a
 
 So it's just *more* centered than vanilla. For this reason, it is recommended to use a GUI scale of **2 or 4** while using the mod. If you are using an odd screen-resolution however, then use an odd GUI scale
 
+## Installation
+
+For now, just grab the jars from [releases](https://github.com/AeshKit/CompatibleCrosshairCentering/releases)
+
+The Modrinth page will be linked once Modrinth accepts this mod.
+
 ## License
 
 ```

@@ -1,6 +1,6 @@
 # Compatible Crosshair Centering [CCC]
 
-Fabric and Neoforge mod to center the crosshair whilst maintaining compatibility with other mods that alter the crosshair or HUD
+Minecraft mod to center the crosshair whilst maintaining compatibility with other mods that alter the crosshair or HUD
 
 For compatibility info, see [Compat.md](https://github.com/AeshKit/CompatibleCrosshairCentering/blob/main/Compat.md)
 

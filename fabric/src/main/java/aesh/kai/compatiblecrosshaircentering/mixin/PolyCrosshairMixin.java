@@ -12,6 +12,8 @@ import org.spongepowered.asm.mixin.Unique;
 
 import static aesh.kai.compatiblecrosshaircentering.Constants.CROSSHAIR_SIZE;
 
+// TODO: wait poly mods are popular you gotta fix this m8
+
 @Pseudo
 @Mixin(targets = "org.polyfrost.crosshair.render.CrosshairRenderer")
 public class PolyCrosshairMixin {

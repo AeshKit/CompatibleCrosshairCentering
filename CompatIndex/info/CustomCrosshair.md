@@ -1,5 +1,7 @@
 ## [CustomCrosshair](https://modrinth.com/mod/customcrosshairs)
 
+Version [1.1.1-26.4](https://modrinth.com/mod/customcrosshairs/version/1.1.1-26.4)
+
 ---
 
 <details>
@@ -53,7 +55,7 @@ public class GuiMixin {
 
 <details>
 <summary>CrosshairRenderer.java</summary>
-<br>
+<br/>
 
 ```java
 package dev.ranush.customcrosshair.render;
@@ -164,7 +166,7 @@ public final class CrosshairRenderer {
 ```
 </details>
 
-Version [1.1.1-26.4](https://modrinth.com/mod/customcrosshairs/version/1.1.1-26.4)
+---
 
 ## Legal
 

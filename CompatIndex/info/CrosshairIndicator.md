@@ -8,7 +8,7 @@ No source. Creative Commons License though so we chillin'
 
 <details>
 <summary>MixinInGameHud.java</summary>
-<br>
+<br/>
 
 ```java
 // dog :3

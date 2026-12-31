@@ -4,7 +4,7 @@ Version [1.2+26.4.x](https://modrinth.com/mod/bettercrosshairindicator/version/F
 
 Source hasn't been updated since init commit. I'm mad about it.
 
-This was compatible without any changes in v1.0.0 since I used WrapMethod to move everything instead of the current implementation [ WrapOperation ] which stacks mixins and only moves the crosshair. The whole refactor is for compat with OK Zoomer
+This was compatible without any changes in v1.0.0 since I used WrapMethod to move everything instead of the current implementation [ WrapOperation ] which stacks mixins and only moves the crosshair. The whole refactor is for compat with OK Zoomer and any other mods that might depend on that method being vanilla.<br/>Many such cases of mods now incompatible. Hence the refactor
 
 This mod doesn't actually affect how the crosshair is drawn, so it's still centered with just the WrapOp. CCC compat just changes where the corners are drawn. Users of BCI *can* just change the offset themselves, but it works better like this with resizing and not appearing broken out of the box
 
@@ -12,7 +12,7 @@ This mod doesn't actually affect how the crosshair is drawn, so it's still cente
 
 <details>
 <summary>MixinInGameHud.java</summary>
-<br>
+<br/>
 
 ```java
 package net.uokik.bettercrosshairindicator.client.mixin;

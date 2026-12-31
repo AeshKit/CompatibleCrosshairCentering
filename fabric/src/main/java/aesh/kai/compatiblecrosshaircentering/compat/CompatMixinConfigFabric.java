@@ -16,6 +16,8 @@ public class CompatMixinConfigFabric implements IMixinConfigPlugin {
             return doesClassExist("walksy.crosshairaddons.CrosshairCenter");
         if(mixinClassName.endsWith(".CustomCrosshairMixin"))
             return doesClassExist("dev.ranush.customcrosshair.render.CrosshairRenderer");
+        if(mixinClassName.endsWith(".ShieldIndicatorMixin"))
+            return doesClassExist("bluebird.shieldindicator.client.mixin.MixinInGameHud");
         return true;
     }
 

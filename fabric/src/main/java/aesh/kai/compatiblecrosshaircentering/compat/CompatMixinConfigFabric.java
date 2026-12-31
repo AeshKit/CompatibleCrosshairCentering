@@ -8,12 +8,14 @@ import org.spongepowered.asm.service.MixinService;
 import java.util.List;
 import java.util.Set;
 
-public class CompatMixinConfig implements IMixinConfigPlugin {
+public class CompatMixinConfigFabric implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         // Compat mixins found in aesh.kai.compatiblecrosshaircentering.mixin
         if(mixinClassName.endsWith(".CrosshairAddonsMixin"))
             return doesClassExist("walksy.crosshairaddons.CrosshairCenter");
+        if(mixinClassName.endsWith(".CustomCrosshairMixin"))
+            return doesClassExist("dev.ranush.customcrosshair.render.CrosshairRenderer");
         return true;
     }
 

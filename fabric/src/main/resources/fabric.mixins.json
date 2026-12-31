@@ -3,10 +3,11 @@
   "minVersion": "0.8",
   "package": "aesh.kai.compatiblecrosshaircentering.mixin",
   "compatibilityLevel": "JAVA_25",
-  "plugin": "aesh.kai.compatiblecrosshaircentering.compat.CompatMixinConfig",
+  "plugin": "aesh.kai.compatiblecrosshaircentering.compat.CompatMixinConfigFabric",
   "mixins": [],
   "client": [
-    "CrosshairAddonsMixin"
+    "CrosshairAddonsMixin",
+    "CustomCrosshairMixin"
   ],
   "server": [],
   "injectors": {

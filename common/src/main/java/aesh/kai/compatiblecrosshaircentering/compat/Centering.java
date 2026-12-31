@@ -57,7 +57,8 @@ public final class Centering {
     }
 
     public static float centeredPosition(int screenPixels, int size, float guiScale) {
-        final float startPixel = (float)Math.floor((screenPixels - size * guiScale) / 2F);
+        float startPixel = (screenPixels - size * guiScale) / 2F;
+        if(guiScale == Math.floor(guiScale)) startPixel = (float)Math.floor(startPixel);
         return startPixel / guiScale;
     }
 }

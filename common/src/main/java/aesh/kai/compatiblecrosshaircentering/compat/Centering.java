@@ -14,7 +14,7 @@ public final class Centering {
         return centeredPosition(screenPixels, CROSSHAIR_SIZE, scale) - (guiSize - CROSSHAIR_SIZE) / 2;
     }
 
-    public static void drawCrosshair(GuiGraphicsExtractor graphics, Runnable draw) {
+    public static void drawCentered(GuiGraphicsExtractor graphics, Runnable draw) {
         final Window window = Minecraft.getInstance().getWindow();
         final float guiScale = Scale.getGuiScale(window);
 

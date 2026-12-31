@@ -12,6 +12,6 @@ import org.spongepowered.asm.mixin.Pseudo;
 public class SimpleCrosshairEditorMixin {
     @WrapMethod(method = "render", require = 0)
     private static void center(GuiGraphicsExtractor graphics, Operation<Void> original) {
-        Centering.drawCrosshair(graphics, () -> original.call(graphics));
+        Centering.drawCentered(graphics, () -> original.call(graphics));
     }
 }

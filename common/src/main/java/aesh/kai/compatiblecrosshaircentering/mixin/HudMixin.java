@@ -40,7 +40,7 @@ public class HudMixin {
     private void centerCrosshair(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier location,
                                  int x, int y, int width, int height,
                                  Operation<Void> original) {
-        Centering.drawCrosshair(
+        Centering.drawCentered(
                 graphics,
                 () -> original.call(graphics, guiPipeline, location, x, y, width, height)
         );

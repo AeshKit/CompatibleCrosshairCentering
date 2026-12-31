@@ -46,6 +46,6 @@ public class CustomCrosshairMixin {
     )
     private static float compatible_Crosshair_Centering$replaceY(float y) {
         Window window = Minecraft.getInstance().getWindow();
-        return y + Centering.offset(window.getWidth(), window.getGuiScaledWidth(), Scale.getGuiScale(window));
+        return y + Centering.offset(window.getHeight(), window.getGuiScaledHeight(), Scale.getGuiScale(window));
     }
 }

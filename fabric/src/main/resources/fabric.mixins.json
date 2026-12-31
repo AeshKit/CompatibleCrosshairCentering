@@ -4,7 +4,9 @@
   "package": "aesh.kai.compatiblecrosshaircentering.mixin",
   "compatibilityLevel": "JAVA_25",
   "plugin": "aesh.kai.compatiblecrosshaircentering.compat.CompatMixinConfigFabric",
-  "mixins": [],
+  "mixins": [
+    "PolyCrosshairMixin"
+  ],
   "client": [
     "CrosshairAddonsMixin",
     "CustomCrosshairMixin",

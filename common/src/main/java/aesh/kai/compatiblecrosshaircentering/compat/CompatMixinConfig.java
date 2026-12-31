@@ -18,6 +18,8 @@ public class CompatMixinConfig implements IMixinConfigPlugin {
             return doesClassExist("com.wjbaker.ccm.crosshair.rendering.CrosshairRenderManager");
         if(mixinClassName.endsWith(".CcmVanillaStyleMixin"))
             return doesClassExist("com.wjbaker.ccm.crosshair.styles.VanillaStyle");
+        if(mixinClassName.endsWith(".CrosshairIndicatorMixin"))
+            return doesClassExist("dog.crosshairindicator.mixin.MixinInGameHud");
         if(mixinClassName.endsWith(".SimpleCrosshairEditorMixin"))
             return doesClassExist("com.astrolddd.firstt.client.CrosshairRenderer");
         return true;

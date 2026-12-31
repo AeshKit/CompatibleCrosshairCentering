@@ -1,3 +1,7 @@
+
+// INFOS
+// https://github.com/AeshKit/CompatibleCrosshairCentering/blob/main/CompatIndex/info/BetterCrosshairIndicator.md
+
 package aesh.kai.compatiblecrosshaircentering.mixin.compat;
 
 import aesh.kai.compatiblecrosshaircentering.compat.Centering;

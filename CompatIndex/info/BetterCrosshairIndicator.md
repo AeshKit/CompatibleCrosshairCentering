@@ -130,7 +130,7 @@ public class MixinInGameHud {
    }
 
    /*
-   CCC just wraps here to call its own Centering.drawCentered
+   CCC just wraps here to call its own Centering.drawCentered method
     */
    private void drawTintedTexturePackCrosshair(GuiGraphicsExtractor context, int color) {
       int size = 15;

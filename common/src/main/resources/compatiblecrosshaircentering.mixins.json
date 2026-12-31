@@ -10,6 +10,7 @@
     "compat.BetterCrosshairIndicatorMixin",
     "compat.CcmRenderManagerMixin",
     "compat.CcmVanillaStyleMixin",
+    "compat.CrosshairIndicatorMixin",
     "compat.SimpleCrosshairEditorMixin"
   ],
   "server": [],

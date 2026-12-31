@@ -170,7 +170,7 @@ public final class CrosshairRenderer {
 
 ## Legal
 
-CustomCrosshair is shared under the [MIT License](https://github.com/uokik-mods/Better-Crosshair-Indicator/blob/main/LICENSE). The MIT License and its associated copyright notice are provided below in accordance with its requirements in redistribution.
+CustomCrosshair is shared under the MIT License. The MIT License and its associated copyright notice are provided below in accordance with its requirements in redistribution.
 
 > MIT License
 > 

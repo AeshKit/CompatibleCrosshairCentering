@@ -26,4 +26,4 @@ If there are any other incompatibilities, please report them in the [issues trac
 
 ### About this file
 
-* This information pertains to the *latest available release* of CCC, not the current state of the codebase.
+* This information pertains to the *latest available release* of CCC, not the current state of the codebase. If changes are a WIP for next release, you will not see them here.

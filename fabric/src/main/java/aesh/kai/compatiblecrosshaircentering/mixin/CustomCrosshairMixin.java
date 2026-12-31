@@ -1,6 +1,6 @@
 
 // INFOS
-//
+// https://github.com/AeshKit/CompatibleCrosshairCentering/blob/main/CompatIndex/info/CustomCrosshair.md
 
 package aesh.kai.compatiblecrosshaircentering.mixin;
 

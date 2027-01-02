@@ -1,6 +1,7 @@
 package aesh.kai.compatiblecrosshaircentering.mixin;
 
 import aesh.kai.compatiblecrosshaircentering.compat.Centering;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -33,17 +34,9 @@ public class HudMixin {
     );
     // Considering `int size = 15;` is written the line before, my mind boggles as to why they didn't use it here
      */
-    @WrapOperation(
-            method = "extractCrosshair",
-            at = @At(value = "INVOKE", target = BLITSPRITE_GENERAL, ordinal = 0)
-    )
-    private void centerCrosshair(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier location,
-                                 int x, int y, int width, int height,
-                                 Operation<Void> original) {
-        Centering.drawCentered(
-                graphics,
-                () -> original.call(graphics, guiPipeline, location, x, y, width, height)
-        );
+    @WrapMethod(method = "extractCrosshair", order = 990)
+    private void centerCrosshair(GuiGraphicsExtractor graphics, Operation<Void> original) {
+        Centering.drawCentered(graphics, () -> original.call(graphics));
     }
 
     /*

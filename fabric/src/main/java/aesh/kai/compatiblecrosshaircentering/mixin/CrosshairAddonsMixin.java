@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Pseudo
 @Mixin(targets = "walksy.crosshairaddons.CrosshairCenter")
 public class CrosshairAddonsMixin {
+    // Just for modpacks so it's always centered :3
     @ModifyReturnValue(method = "enabled", at = @At("RETURN"), require = 0)
     private static boolean ccc$disableTheirCentering(boolean original) {
         return false;

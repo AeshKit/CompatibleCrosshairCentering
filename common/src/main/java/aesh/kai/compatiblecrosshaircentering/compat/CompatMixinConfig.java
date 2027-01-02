@@ -12,14 +12,10 @@ public class CompatMixinConfig implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         // Compat mixins found in aesh.kai.compatiblecrosshaircentering.mixin.compat
-        if(mixinClassName.endsWith(".BetterCrosshairIndicatorMixin"))
-            return doesClassExist("net.uokik.bettercrosshairindicator.client.mixin.MixinInGameHud");
         if(mixinClassName.endsWith(".CcmRenderManagerMixin"))
             return doesClassExist("com.wjbaker.ccm.crosshair.rendering.CrosshairRenderManager");
         if(mixinClassName.endsWith(".CcmVanillaStyleMixin"))
             return doesClassExist("com.wjbaker.ccm.crosshair.styles.VanillaStyle");
-        if(mixinClassName.endsWith(".CrosshairIndicatorMixin"))
-            return doesClassExist("dog.crosshairindicator.mixin.MixinInGameHud");
         if(mixinClassName.endsWith(".SimpleCrosshairEditorMixin"))
             return doesClassExist("com.astrolddd.firstt.client.CrosshairRenderer");
         return true;

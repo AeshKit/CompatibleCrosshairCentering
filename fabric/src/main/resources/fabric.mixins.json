@@ -5,12 +5,9 @@
   "compatibilityLevel": "JAVA_25",
   "plugin": "aesh.kai.compatiblecrosshaircentering.compat.CompatMixinConfigFabric",
   "mixins": [
-    "PolyCrosshairMixin"
   ],
   "client": [
-    "CrosshairAddonsMixin",
-    "CustomCrosshairMixin",
-    "ShieldIndicatorMixin"
+    "CrosshairAddonsMixin"
   ],
   "server": [],
   "injectors": {

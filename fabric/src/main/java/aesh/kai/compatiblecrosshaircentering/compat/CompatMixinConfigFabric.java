@@ -14,12 +14,6 @@ public class CompatMixinConfigFabric implements IMixinConfigPlugin {
         // Compat mixins found in aesh.kai.compatiblecrosshaircentering.mixin
         if(mixinClassName.endsWith(".CrosshairAddonsMixin"))
             return doesClassExist("walksy.crosshairaddons.CrosshairCenter");
-        if(mixinClassName.endsWith(".CustomCrosshairMixin"))
-            return doesClassExist("dev.ranush.customcrosshair.render.CrosshairRenderer");
-        if(mixinClassName.endsWith(".ShieldIndicatorMixin"))
-            return doesClassExist("bluebird.shieldindicator.client.mixin.MixinInGameHud");
-        if(mixinClassName.endsWith(".PolyCrosshairMixin"))
-            return doesClassExist("org.polyfrost.crosshair.render.CrosshairRenderer");
         return true;
     }
 
